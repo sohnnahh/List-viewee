@@ -1,0 +1,22 @@
+name: Build Android mod
+
+on:
+  workflow_dispatch:
+  push:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build the mod
+        uses: geode-sdk/build-geode-mod@main
+        id: build
+        with:
+          target: Android64
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: level-ranker
+          path: ${{ steps.build.outputs.build-output }}
